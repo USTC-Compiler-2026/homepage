@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../loop/">
+      
+      
+        <link rel="next" href="../LICM/">
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -16,7 +20,7 @@
     
     
       
-        <title>Loop Detection - USTC 编译原理和技术 2026</title>
+        <title>LoopDetection - USTC 编译原理和技术 2026</title>
       
     
     
@@ -121,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Loop Detection
+              LoopDetection
             
           </span>
         </div>
@@ -323,6 +327,26 @@
           
   
   Lab3
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Lab4
 
         </a>
       </li>
@@ -1364,6 +1388,258 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Lab4
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Lab4
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab4 简介
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dominator/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dominators
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mem2Reg/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mem2Reg
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loop/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    循环相关介绍
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    LoopDetection
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    LoopDetection
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#寻找循环头节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      寻找循环头节点
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#构建循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      构建循环
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#处理嵌套循环" class="md-nav__link">
+    <span class="md-ellipsis">
+      处理嵌套循环
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#代码撰写" class="md-nav__link">
+    <span class="md-ellipsis">
+      代码撰写
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LICM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    LICM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1442,7 +1718,7 @@
 
 
 <h1 id="loop-detection">Loop Detection<a class="headerlink" href="#loop-detection" title="Permanent link">&para;</a></h1>
-<p>要进行循环相关的优化，我们首先要进行对循环的识别。这包括</p>
+<p>要进行循环相关的优化，我们首先要识别循环。这包括：</p>
 <ul>
 <li>找出所有的循环头节点（每个头节点对应一个循环）</li>
 <li>对每个循环，找出它的 Latch 节点</li>
@@ -1450,58 +1726,48 @@
 <li>维护循环间嵌套关系</li>
 </ul>
 <h2 id="寻找循环头节点">寻找循环头节点<a class="headerlink" href="#寻找循环头节点" title="Permanent link">&para;</a></h2>
-<p>我们可以检测循环的回边，这基于支配树分析。直观上，如果 A 是 B 的前驱，但是 B 支配 A，A -&gt; B 就一定是一个循环的回边。</p>
+<p>根据支配分析的结果可以识别循环回边。如果 <code>A</code> 是 <code>B</code> 的前驱，且 <code>B</code> 支配 <code>A</code>，那么 <code>A -&gt; B</code> 就是一条回边。</p>
 <p><a class="glightbox" href="../image-18.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="alt text" src="../image-18.png" /></a></p>
 <p>例如图中 B1 -&gt; B0, B2 -&gt; B1 就是不同循环的回边。回边所指向的节点一定是某个循环的 Header。</p>
-<p>基于这个，我们遍历所有节点，对于某个节点 B，如果 B 支配它的某个前驱，那 B 就是以它为 Header 循环的头节点，而所有 B 所支配的前驱都是这个循环的 Latch（并且循环没有其它 Latch）</p>
+<p>遍历所有可达基本块。若 <code>B</code> 支配其至少一个前驱，则 <code>B</code> 是一个循环头，该循环的 Latch 节点就是 <code>B</code> 支配的所有前驱。</p>
 <h2 id="构建循环">构建循环<a class="headerlink" href="#构建循环" title="Permanent link">&para;</a></h2>
-<p>一旦我们找到了循环 L 的头节点 Header 和它所有的 Latch，就可以找到这个循环的所有节点。</p>
-<p>因为我们知道循环中的节点一定满足两个条件</p>
+<p>找到循环头和所有 Latch 后，就可以收集自然循环中的基本块。循环中的基本块满足以下条件。</p>
 <ul>
 <li>被 Header 支配</li>
 <li>可以到达某个 Latch 节点</li>
 </ul>
-<p>所以只要顺着 Latch 寻找被 Header 支配的前驱，将它们加入循环即可。</p>
-<p>据此可以构建循环检测算法。一开始循环 L 中只有 Header 一个节点，我们需要通过算法来收集循环 L 的其它节点。我们使用工作表法，工作表初始化为所有的 Latch 节点。我们重复执行以下过程直到工作表为空：</p>
+<p>构建自然循环时，先将循环头加入循环 <code>L</code>，并把所有 Latch 节点放入工作表。重复以下过程，直到工作表为空。</p>
 <ul>
-<li>
-<p>从工作表取出一个节点 A</p>
-</li>
-<li>
-<p>如果 A 不属于 L，将 A 加入循环 L，并遍历 A 的前驱基本块，将被 Header 支配的前驱加入工作表</p>
-</li>
+<li>从工作表取出一个节点 <code>A</code>。</li>
+<li>如果 <code>A</code> 已属于 <code>L</code>，跳过该节点。否则将 <code>A</code> 加入 <code>L</code>，并将被循环头支配的前驱加入工作表。</li>
 </ul>
-<p>现在我们拥有了寻找循环头节点和构建循环的方法，只需要找出所有的循环头节点，并且给它们每个运行一遍构建循环的方法，循环检测的任务就完成了。</p>
 <h2 id="处理嵌套循环">处理嵌套循环<a class="headerlink" href="#处理嵌套循环" title="Permanent link">&para;</a></h2>
-<p>目前的算法还有一些问题</p>
+<p>目前的算法还有一些问题：</p>
 <ul>
 <li>不能维护循环的嵌套关系</li>
-<li>假设 A 是 B 的内层循环，找出 A 的所有节点后，理论上可以把它们直接加入 B，但我们的做法是在 B 重新检测一遍</li>
+<li>如果内层循环的所有节点已经找出来了，理论上外层循环可以直接复用它们，而上面的做法会在外层循环里把这些节点重新扫一遍</li>
 </ul>
 <p>为了解决第二个问题，首先需要在寻找头节点时，按照支配树后序进行搜索。由于外层循环头节点支配内层循环头节点，这样一定能先检测内层循环再检测外层循环。</p>
 <p>然后可以改进循环检测算法。</p>
-<p>首先创建一个全局的 map <code>bb_to_loop</code>，以记录每个节点属于的最内层循环。在发现某个循环 L 的头节点 A 时，设置 <code>bb_to_loop[A] = L</code>。</p>
+<p>框架提供 <code>bb_to_loop_</code>，用于记录各基本块所属的最内层循环。在发现循环 <code>L</code> 的头节点 <code>A</code> 时，框架已经设置 <code>bb_to_loop_[A] = L</code>。</p>
 <p>然后我们使用工作表法，工作表仍然初始化为所有的 Latch 节点。重复执行以下过程直到工作表为空：</p>
 <ul>
 <li>
 <p>从工作表取出一个节点 A</p>
 </li>
 <li>
-<p>如果 <code>bb_to_loop[A]</code> 为空，将 A 加入循环 L，然后</p>
-<ul>
-<li>设置 <code>bb_to_loop[A] = L</code></li>
-<li>遍历 A 的前驱基本块，将被 L 的 Header 支配的前驱加入工作表</li>
-</ul>
+<p>如果 <code>A</code> 尚未归入任何循环，将 <code>A</code> 加入 <code>L</code>，设置 <code>bb_to_loop_[A] = L</code>，并将被循环头支配的前驱加入工作表。</p>
 </li>
-<li>如果 <code>bb_to_loop[A] = M</code> 但 M 不等于 L。这意味着我们发现了一个子循环 M 里的节点，需要<ol>
-<li>寻找 M 目前的最外层循环 C（不能直接使用 M，因为假如 L 嵌套 C 嵌套 M，现在需要将 C 而非 M 的节点加入 L）</li>
-<li>将 C 的所有节点加入 L，并且将 C 设置为 L 的子循环</li>
-<li>注意我们需要避免两次遇到 C 的节点时重复添加。由于第二步，下次遍历到 C 中的节点时，它属于的最外层循环是 L 而非 C，所以我们可以在第一步发现找到的最外层循环就是 L 时，不进行后序添加操作</li>
+<li>如果 <code>A</code> 已属于循环 <code>M</code>，沿父循环关系找到 <code>M</code> 当前所属的最外层循环 <code>C</code>。<ol>
+<li>若 <code>C</code> 就是 <code>L</code>，说明该节点已经处理过，跳过本次操作。</li>
+<li>否则，将 <code>C</code> 中的基本块加入 <code>L</code>，设置 <code>C</code> 与 <code>L</code> 的父子循环关系。保留子循环中各基本块原有的最内层循环映射。</li>
+<li>遍历 <code>C</code> 的循环头的前驱，将被 <code>L</code> 的循环头支配的前驱加入工作表，继续向外搜索。</li>
 </ol>
 </li>
 </ul>
 <h2 id="代码撰写">代码撰写<a class="headerlink" href="#代码撰写" title="Permanent link">&para;</a></h2>
-<p>发现循环头的算法对应 <code>LICM.cpp</code> 中的 <code>run</code> 函数，助教已经写好。构建循环的算法对应了 <code>LICM.cpp</code> 中的 <code>discover_loop_and_sub_loops</code> 函数，需要你进行填写。</p>
+<p>阅读 <code>LoopDetection.cpp</code> 中的 <code>run()</code>。框架已按支配树后序遍历基本块，根据回边识别循环头和 Latch，并将识别出的循环存入 <code>loops_</code>。<code>get_loops()</code> 返回所有循环，LICM 入口通过 <code>get_parent() == nullptr</code> 筛选顶层循环。</p>
+<p>补全 <code>discover_loop_and_sub_loops()</code>，用循环头和 Latch 收集自然循环的基本块，并维护父循环与子循环的关系。</p>
 <p>下面的动图可能对你理解这个 pass 有所帮助：
 <a class="glightbox" href="../figs/discover.gif" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="discover" src="../figs/discover.gif" width="400" /></a></p>
          
@@ -1512,15 +1778,16 @@
   <span class="md-icon" title="最后更新">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
   </span>
-  <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 4, 2025</span>
+  <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 3, 2026</span>
 </span>
      
 <span class="md-source-file__fact">
   <span class="md-icon" title="贡献者">
-     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
-    
+     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg> 
   </span>
   <nav>
+    
+    <a href="mailto:wweihao@mail.ustc.edu.cn">Weihao Wu</a>,
     
     <a href="mailto:ylc221606@mail.ustc.edu.cn">Yang00002</a>
   </nav>
@@ -1544,6 +1811,44 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../loop/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 循环相关介绍">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                循环相关介绍
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../LICM/" class="md-footer__link md-footer__link--next" aria-label="下一页: LICM">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                LICM
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">
