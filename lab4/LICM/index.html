@@ -1793,7 +1793,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><code>x1</code> 和 <code>x2</code> 的计算可以移至循环前，其中 <code>x2</code> 依赖 <code>x1</code>，需要按顺序计算。<code>i + x2</code> 的结果随 <code>i</code> 变化，仍需在循环中计算。若循环体执行零次，外提后的加法和乘法也会执行一次。</p>
-<p>外提时还需考虑指令能否安全地在循环之前执行。例如，循环中的除法可能只在除数非零时执行，提前执行可能导致除零错误。访存及函数调用也可能受执行条件约束。读者可以进一步了解 <a href="https://llvm.org/docs/Passes.html#passes-loop-rotate">Loop Rotate</a> 对循环结构的调整，本实验的必做内容为 LICM。</p>
+<p>外提前需判断指令能否安全地在循环之前执行。例如，循环中的除法可能只在除数非零时执行，提前执行可能导致除零错误。访存及函数调用也可能受执行条件约束。<a href="https://llvm.org/docs/Passes.html#passes-loop-rotate">Loop Rotate</a> 介绍了相关的循环结构调整方法。</p>
 <h2 id="如何识别循环不变量">如何识别循环不变量？<a class="headerlink" href="#如何识别循环不变量" title="Permanent link">&para;</a></h2>
 <p>Mem2Reg 得到的 IR 采用静态单赋值形式（SSA）。每个 SSA 值只有一个定义，但循环中的指令可能反复执行，每次得到的值也可能不同。</p>
 <ol>

@@ -1742,13 +1742,8 @@
 <li>如果 <code>A</code> 已属于 <code>L</code>，跳过该节点。否则将 <code>A</code> 加入 <code>L</code>，并将被循环头支配的前驱加入工作表。</li>
 </ul>
 <h2 id="处理嵌套循环">处理嵌套循环<a class="headerlink" href="#处理嵌套循环" title="Permanent link">&para;</a></h2>
-<p>目前的算法还有一些问题：</p>
-<ul>
-<li>不能维护循环的嵌套关系</li>
-<li>如果内层循环的所有节点已经找出来了，理论上外层循环可以直接复用它们，而上面的做法会在外层循环里把这些节点重新扫一遍</li>
-</ul>
-<p>为了解决第二个问题，首先需要在寻找头节点时，按照支配树后序进行搜索。由于外层循环头节点支配内层循环头节点，这样一定能先检测内层循环再检测外层循环。</p>
-<p>然后可以改进循环检测算法。</p>
+<p>为处理嵌套循环，可进一步改进上述算法，维护循环的嵌套关系，并在构建外层循环时复用已识别的内层循环。</p>
+<p>按照支配树后序搜索循环头节点。由于外层循环头节点支配内层循环头节点，可以先检测内层循环，再检测外层循环。</p>
 <p>框架提供 <code>bb_to_loop_</code>，用于记录各基本块所属的最内层循环。在发现循环 <code>L</code> 的头节点 <code>A</code> 时，框架已经设置 <code>bb_to_loop_[A] = L</code>。</p>
 <p>然后我们使用工作表法，工作表仍然初始化为所有的 Latch 节点。重复执行以下过程直到工作表为空：</p>
 <ul>
@@ -1768,7 +1763,7 @@
 <h2 id="代码撰写">代码撰写<a class="headerlink" href="#代码撰写" title="Permanent link">&para;</a></h2>
 <p>阅读 <code>LoopDetection.cpp</code> 中的 <code>run()</code>。框架已按支配树后序遍历基本块，根据回边识别循环头和 Latch，并将识别出的循环存入 <code>loops_</code>。<code>get_loops()</code> 返回所有循环，LICM 入口通过 <code>get_parent() == nullptr</code> 筛选顶层循环。</p>
 <p>补全 <code>discover_loop_and_sub_loops()</code>，用循环头和 Latch 收集自然循环的基本块，并维护父循环与子循环的关系。</p>
-<p>下面的动图可能对你理解这个 pass 有所帮助：
+<p>下图展示循环检测的过程。
 <a class="glightbox" href="../figs/discover.gif" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="discover" src="../figs/discover.gif" width="400" /></a></p>
          
     
