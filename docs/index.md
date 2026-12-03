@@ -52,6 +52,7 @@
 - 2026-10-21：[Lab2](lab2/index.md)已发布
 - 2026-11-05：[第四次作业](hw/011163_26FA_HW4.pdf)已发布
 - 2026-11-18：[Lab3](lab3/index.md)已发布
+- [Lab4 实验说明](lab4/index.md)
 
 ## <strong>教学课件</strong>
 
@@ -61,7 +62,7 @@
 | 2026-09-02 |                           词法分析                            |                             [Lexical-analysis](ppt/Lecture2-Lexical-analysis.pdf)                             |
 | 2026-09-07 |                           词法分析                            |                             [Lexical-analysis](ppt/Lecture2-Lexical-analysis.pdf)                             |
 | 2026-09-09 |                           语法分析 - 上下文无关文                            |                             [Parser-part1](ppt/Lecture3-Parser-part1.pdf)                             |
-| 2026-09-14 |                           语法分析 - 自顶向下 - 递归下降 & 语法分析 - 自顶向下 - LL(1) 文法                            |                             [Parser-part2](ppt/Lecture3-Parser-part2.pdf)，[Parser-part3](ppt/Lecture5-Parser-part3.pdf)                             |
+| 2026-09-14 |                           语法分析 - 自顶向下 - 递归下降 & 语法分析 - 自顶向下 - LL(1) 文法                            |                             [Parser-part2](ppt/Lecture4-Parser-part2.pdf)，[Parser-part3](ppt/Lecture5-Parser-part3.pdf)                             |
 | 2026-09-16 |                      语法分析 - 自底向上 - 移进规约 & LR 分析器的简单模型                       |                                                    [Parser-part4](ppt/Lecture6-Parser-part4.pdf)，[Parser-part5](ppt/Lecture7-Parser-part5.pdf)                                                  |
 | 2026-09-21 |                     语法分析 - 简单的 LR 方法 & 规范的 LR 方法                      |                                                    [Parser-part6](ppt/Lecture8-Parser-part6.pdf)，[Parser-part7](ppt/Lecture9-Parser-part7.pdf)        
 | 2026-09-23 |           中间代码表示            |                                 [IR](ppt/Lecture10-IR.pdf)                                 |
