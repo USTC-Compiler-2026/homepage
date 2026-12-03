@@ -1794,8 +1794,8 @@ git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </sp
 <h3 id="阶段二-循环检测与-licm">阶段二 循环检测与 LICM<a class="headerlink" href="#阶段二-循环检测与-licm" title="Permanent link">&para;</a></h3>
 <ol>
 <li>阅读<a href="loop/">循环相关介绍</a>和 <a href="loop_detect/">LoopDetection</a>，在框架识别出的回边基础上构建自然循环，并维护循环的嵌套关系。</li>
-<li>阅读 <a href="LICM/">LICM</a>，识别可以安全外提的整数 <code>add</code>、<code>sub</code> 和 <code>mul</code> 指令，并按依赖顺序移至循环前置块。</li>
-<li>新建前置块时，更新分支指令的目标、基本块的前驱和后继关系，以及循环头 <code>phi</code> 指令的输入。注意检查循环体执行零次的情况。访存、除法和函数调用的外提为选做内容，须保证优化前后程序的行为一致。</li>
+<li>阅读 <a href="LICM/">LICM</a>，识别可安全外提的算术运算、地址计算、访存以及无副作用的函数调用，并按依赖顺序移至循环前置块。</li>
+<li>利用 <code>FuncInfo</code> 分析循环中的直接和间接读写，检查除法及循环执行条件，保证优化前后程序的行为一致。新建前置块时，更新分支目标、基本块的前驱和后继关系，以及循环头 <code>phi</code> 指令的输入。</li>
 </ol>
 <h2 id="本地构建与测试">本地构建与测试<a class="headerlink" href="#本地构建与测试" title="Permanent link">&para;</a></h2>
 <p>本次实验可以在 Linux 或 VS Code 的 WSL 环境中完成。构建编译器需要 CMake、支持 C++17 的编译器、Flex 和 Bison。运行测试还需要 Python 3，以及 Lab3 中配置的龙芯交叉 GCC 和 QEMU。工具链安装方法见 <a href="../lab3/environment/">Lab3 后端环境配置</a>。如需进行 <a href="dominator/#ir-cfg">CFG 可视化调试</a>，还需安装 LLVM 的 <code>opt</code> 和 Graphviz。</p>

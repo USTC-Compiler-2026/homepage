@@ -1606,9 +1606,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#选做访存与调用" class="md-nav__link">
+  <a href="#处理访存与函数调用" class="md-nav__link">
     <span class="md-ellipsis">
-      选做：访存与调用
+      处理访存与函数调用
     </span>
   </a>
   
@@ -1717,9 +1717,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#选做访存与调用" class="md-nav__link">
+  <a href="#处理访存与函数调用" class="md-nav__link">
     <span class="md-ellipsis">
-      选做：访存与调用
+      处理访存与函数调用
     </span>
   </a>
   
@@ -1797,16 +1797,16 @@
 <h2 id="如何识别循环不变量">如何识别循环不变量？<a class="headerlink" href="#如何识别循环不变量" title="Permanent link">&para;</a></h2>
 <p>Mem2Reg 得到的 IR 采用静态单赋值形式（SSA）。每个 SSA 值只有一个定义，但循环中的指令可能反复执行，每次得到的值也可能不同。</p>
 <ol>
-<li>遍历自然循环，将可安全提前执行的整数 <code>add</code>、<code>sub</code>、<code>mul</code> 作为候选。</li>
+<li>遍历自然循环，将可安全提前执行的算术运算、比较、类型转换和地址计算作为候选。对访存和函数调用还需分析内存读写与副作用。</li>
 <li>如果候选指令的每个操作数满足以下任一条件，就把它加入外提序列：</li>
 <li>是常量（<code>Constant</code>）、函数形参（<code>Argument</code>）或全局变量（<code>GlobalVariable</code>）；</li>
 <li>是一条定义在循环外的指令，即 <code>inst-&gt;get_parent()</code> 不在 <code>loop-&gt;get_blocks()</code> 返回的基本块列表中；</li>
 <li>是此前已经被识别出的循环不变量。</li>
 <li>反复扫描，直到没有新的循环不变量。以开头的示例为例，识别出 <code>x1</code> 后才能进一步识别出 <code>x2</code>。按识别顺序外提指令，使每条指令的定义先于使用。</li>
 </ol>
-<h3 id="选做访存与调用">选做：访存与调用<a class="headerlink" href="#选做访存与调用" title="Permanent link">&para;</a></h3>
-<p>分析访存时，可以通过 <code>FuncInfo::load_ptr</code> 和 <code>FuncInfo::store_ptr</code> 追踪指针来源，并用 <code>FuncInfo::get_stores</code> 查询调用可能写入的对象。外提 <code>load</code> 还要证明循环中的写操作不会影响读取结果，并且在前置块执行读取是安全的。</p>
-<p>分析函数调用时，可以使用 <code>FuncInfo::is_pure</code> 判断函数的纯性，并检查实参是否为循环不变量、调用能否安全地提前执行。外提须保持程序的可观察行为，涉及 I/O、写内存等副作用的指令应保留。</p>
+<h3 id="处理访存与函数调用">处理访存与函数调用<a class="headerlink" href="#处理访存与函数调用" title="Permanent link">&para;</a></h3>
+<p>分析访存时，可以通过 <code>FuncInfo::load_ptr</code> 和 <code>FuncInfo::store_ptr</code> 追踪指针来源，并用 <code>FuncInfo::get_stores</code> 查询调用可能写入的对象。首先收集整个循环内可能被修改的对象，包括函数调用产生的间接写入。外提 <code>load</code> 要检查指针是否为循环不变量、循环中的写操作是否可能影响读取结果，以及提前读取是否安全。地址计算指令本身也可作为循环不变量。</p>
+<p>分析函数调用时，可以使用 <code>FuncInfo::is_pure</code> 判断函数的纯性。对于只读取内存的函数，还可以利用 <code>FuncInfo::get_loads</code>、<code>FuncInfo::get_stores</code> 和 <code>FuncInfo::use_io</code> 进一步判断其读写行为。当实参是循环不变量，调用不写内存、不涉及 I/O，读取的对象在循环中保持不变，并且调用能够安全提前执行时，可以进行外提。涉及可观察副作用的调用应留在循环中。</p>
 <h2 id="如何进行外提">如何进行外提？<a class="headerlink" href="#如何进行外提" title="Permanent link">&para;</a></h2>
 <p>循环前置块（PreHeader）是外提指令的插入位置。它是循环头（Header）唯一的<strong>循环外</strong>前驱，且唯一的后继是循环头。已有基本块满足这两个条件时可以直接复用（此时无需修改 CFG 边和 <code>phi</code>）。</p>
 <p><a class="glightbox" href="../image-19.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="循环前置块在控制流图中的位置" src="../image-19.png" /></a></p>
@@ -1826,7 +1826,7 @@
 <p>使用 <code>old_bb-&gt;remove_instr(inst)</code> 将指令从原基本块移出，调用 <code>inst-&gt;set_parent(preheader)</code> 更新其所属的基本块，再用 <code>preheader-&gt;add_instr_before_terminator(inst)</code> 将其插入前置块的终止指令之前。注意区分 <code>remove_instr()</code> 和 <code>erase_instr()</code>，后者会释放指令对象。</p>
 </div>
 <h2 id="代码撰写">代码撰写<a class="headerlink" href="#代码撰写" title="Permanent link">&para;</a></h2>
-<p>补全 <code>src/passes/LICM.cpp</code>。必做任务包括安全外提整数 <code>add</code>、<code>sub</code>、<code>mul</code>，以及插入前置块时维护 CFG 和循环头的 <code>phi</code>。访存、除法和调用的外提为选做。</p>
+<p>补全 <code>src/passes/LICM.cpp</code>，实现循环写入对象收集、循环不变量识别（包括算术运算、地址计算、访存和函数调用）、前置块构建及 <code>phi</code> 修复，并按依赖顺序完成外提。对可能引发异常的指令应判断其能否安全提前执行。</p>
 <h2 id="本地测试">本地测试<a class="headerlink" href="#本地测试" title="Permanent link">&para;</a></h2>
 <p>按 <a href="../#本地构建与测试">Lab4 本地构建与测试</a>构建项目。在仓库根目录运行以下命令，查看三种模式下的正确性和指令开销。</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>tests/4-opt/eval_lab4.py<span class="w"> </span>all<span class="w"> </span>--check-optimization<span class="w"> </span>--keep<span class="w"> </span>build/lab4-results
