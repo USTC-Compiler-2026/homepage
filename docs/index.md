@@ -77,6 +77,7 @@
 | 2026-11-23 | 机器无关代码优化 - 基本块内的优化 & 寄存器分配 & 寄存器分配 - 图着色 | [IR Opt-part5](ppt/Lecture30-IR%20Opt-part5.pdf), [Register](ppt/Lecture31-RegAlloc-part1.pdf), [RegAlloc-part2](ppt/Lecture32-RegAlloc-part2.pdf) |
 | 2026-11-25 | 流图中的循环 & 静态类型检查 | [Loop](ppt/Lecture33-Loop.pdf), [Type-Check](ppt/Lecture34-Type-Check.pdf) |
 | 2026-11-30 | 机器无关代码优化 - 确定活跃区间 & 数据流优化之 GVN | [LiveInterval](ppt/Lecture35-LiveInterval.pdf), [GVN](ppt/Lecture36-GVN.pdf) |
+| 2026-12-09 | 面向目标机器的代码优化 - 指令并行与调度 | [Backend-Opt](ppt/Lecture37-Backend-Opt.pdf) |
 <!--
 | 2025-11-12 |           机器无关代码优化 - 可用表达式分析 & 活跃变量分析 & 基本块内优化            | [IR Opt-part3](ppt/Lecture28-IR%20Opt-part3.pdf), [IR Opt-part4](ppt/Lecture29-IR%20Opt-part4.pdf), [IR Opt-part5](ppt/Lecture30-IR%20Opt-part5.pdf) |
 | 2025-11-17 |                      流图中的循环 & 寄存器分配                       |                               [Loop](ppt/Lecture31-Loop-part1.pdf), [RegAlloc-part1](ppt/Lecture32-RegAlloc-part1.pdf)                               |
